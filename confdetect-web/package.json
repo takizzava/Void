@@ -6,18 +6,34 @@
   "description": "Web frontend package for ConfDetect using wasm",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "rollup -c",
+    "build:wasm": "cd ../confdetect-wasm && wasm-pack build --target bundler",
     "prepare": "npm run build"
   },
-  "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "confdetect-wasm": "file:./pkg"
+  "peerDependencies": {
+    "react": "^16.0.0 || ^17.0.0 || ^18.0.0",
+    "react-dom": "^16.0.0 || ^17.0.0 || ^18.0.0"
   },
   "devDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
     "typescript": "^5.0.0",
     "rollup": "^3.0.0",
-    "rollup-plugin-typescript2": "^0.31.0"
+    "rollup-plugin-typescript2": "^0.31.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "confdetect-wasm": "file:./pkg"
   }
 }

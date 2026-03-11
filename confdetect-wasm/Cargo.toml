@@ -2,10 +2,13 @@
 name = "confdetect-wasm"
 version = "0.1.0"
 edition = "2021"
-authors = ["Your Name <you@example.com>"]
+authors = ["ConfDetect Team"]
 description = "WebAssembly bindings for confdetect-core"
 license = "MIT"
-repository = "https://example.com/your/repo"
+repository = "https://github.com/confdetect/confdetect-core"
+homepage = "https://github.com/confdetect/confdetect-core"
+keywords = ["security", "secrets", "wasm", "webassembly"]
+categories = ["security-audit"]
 
 [lib]
 crate-type = ["cdylib"]
