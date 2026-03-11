@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ConfDetect Web Example</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import React, { useState, useEffect } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { initConfDetect, isConfidential } from './dist/index.js';
+
+    async function App() {
+      const [value, setValue] = useState('');
+      const [warning, setWarning] = useState(null);
+      const rules = await fetch('/conf-rules.json').then(r=>r.text());
+      useEffect(() => {
+        initConfDetect(rules);
+      }, []);
+      function handleSubmit(e) {
+        e.preventDefault();
+        if (isConfidential(value, 'password')) {
+          alert('Secret detected');
+        } else {
+          alert('OK');
+        }
+      }
+      return (
+        <form onSubmit={handleSubmit}>
+          <input value={value} onChange={e=>setValue(e.target.value)} />
+          <button type="submit">Submit</button>
+        </form>
+      );
+    }
+    const root = createRoot(document.getElementById('root'));
+    root.render(React.createElement(App));
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+language = "C"
+namespace = "confdetect"
+
+[parse]
+include = ["src/lib.rs"]
