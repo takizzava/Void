@@ -3,11 +3,12 @@
 declare module "confdetect-wasm";
 
 import initWasm, { ConfDetect } from "confdetect-wasm";
+import { useConfidentialCheck } from "./hooks";
+import { ConfirmationDialog } from "./ConfirmationDialog";
 
 let detector: ConfDetect | null = null;
 
 export async function initConfDetect(rules: string) {
-  // initialize wasm module and instantiate detector
   await initWasm();
   detector = new ConfDetect(rules);
 }
@@ -32,3 +33,5 @@ export function detectRule(input: string, fieldName?: string): string | null {
   }
   return detector.detect_rule(input, fieldName || null) || null;
 }
+
+export { useConfidentialCheck, ConfirmationDialog };

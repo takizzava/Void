@@ -1,0 +1,27 @@
+[
+  {
+    "id": "aws_key",
+    "secret_type": "ApiKey",
+    "pattern": "AKIA[0-9A-Z]{16}",
+    "min_length": 20
+  },
+  {
+    "id": "password_field",
+    "secret_type": "Password",
+    "field_names": ["password", "pass", "pwd"],
+    "min_length": 4
+  },
+  {
+    "id": "credit_card",
+    "secret_type": "CreditCard",
+    "pattern": "(?:\\d[ -]*?){13,16}",
+    "entropy_threshold": 3.5,
+    "min_length": 13
+  },
+  {
+    "id": "high_entropy",
+    "secret_type": { "Other": "HighEntropy" },
+    "entropy_threshold": 4.5,
+    "min_length": 20
+  }
+]

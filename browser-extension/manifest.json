@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "ConfDetect Secret Checker",
+  "description": "Проверка строк на наличие конфиденциальных данных с помощью ConfDetect (Rust + WebAssembly).",
+  "version": "0.1.0",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ConfDetect"
+  },
+  "permissions": [],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

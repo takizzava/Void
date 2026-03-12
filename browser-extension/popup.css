@@ -1,0 +1,87 @@
+.popup-root {
+  width: 320px;
+  max-width: 100%;
+  padding: 12px 12px 14px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.title {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+}
+
+.subtitle {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.field-label {
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 0.75rem;
+  color: #d1d5db;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 70px;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #020617;
+  color: #f9fafb;
+  font-family: monospace;
+  font-size: 0.8rem;
+  resize: vertical;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px #4f46e5;
+}
+
+.primary-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: none;
+  background: #4f46e5;
+  color: #f9fafb;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.status {
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+
+.status-ok {
+  color: #22c55e;
+}
+
+.status-warn {
+  color: #fbbf24;
+}
+
+.status-error {
+  color: #f97373;
+}
+
+.status-muted {
+  color: #9ca3af;
+}
+

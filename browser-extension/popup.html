@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>ConfDetect</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-root">
+    <h1 class="title">ConfDetect</h1>
+    <p class="subtitle">Проверка строки на секреты прямо в браузере.</p>
+
+    <label class="field-label" for="secret-input">Текст для проверки</label>
+    <textarea id="secret-input" class="field-input" placeholder="Вставьте пароль, токен или номер карты"></textarea>
+
+    <button id="check-btn" class="primary-btn" disabled>Инициализация...</button>
+
+    <div id="status" class="status status-muted">Загрузка движка...</div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
+
